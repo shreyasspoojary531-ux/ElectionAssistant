@@ -1,0 +1,130 @@
+// Edge definitions connecting election process nodes
+export const DEFAULT_EDGES = [
+  {
+    id: 'e-reg-ver',
+    source: 'registration',
+    target: 'verification',
+    label: 'List Confirmed',
+    animated: false,
+    style: { stroke: '#6366f1', strokeWidth: 2 },
+    labelStyle: { fill: '#a5b4fc', fontSize: 11, fontWeight: 500 },
+    labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+  },
+  {
+    id: 'e-ver-camp',
+    source: 'verification',
+    target: 'campaigning',
+    label: 'Research Candidates',
+    animated: false,
+    style: { stroke: '#06b6d4', strokeWidth: 2 },
+    labelStyle: { fill: '#67e8f9', fontSize: 11, fontWeight: 500 },
+    labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+  },
+  {
+    id: 'e-camp-vote',
+    source: 'campaigning',
+    target: 'voting',
+    label: 'Election Day',
+    animated: false,
+    style: { stroke: '#f59e0b', strokeWidth: 2 },
+    labelStyle: { fill: '#fcd34d', fontSize: 11, fontWeight: 500 },
+    labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+  },
+  {
+    id: 'e-vote-count',
+    source: 'voting',
+    target: 'counting',
+    label: 'Polls Close',
+    animated: false,
+    style: { stroke: '#10b981', strokeWidth: 2 },
+    labelStyle: { fill: '#6ee7b7', fontSize: 11, fontWeight: 500 },
+    labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+  },
+  {
+    id: 'e-count-res',
+    source: 'counting',
+    target: 'results',
+    label: 'Declared',
+    animated: false,
+    style: { stroke: '#3b82f6', strokeWidth: 2 },
+    labelStyle: { fill: '#93c5fd', fontSize: 11, fontWeight: 500 },
+    labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+  },
+];
+
+// What-if branch edges — added when what-if scenarios are activated
+export const WHATIF_EDGES = {
+  'whatif-name-missing': [
+    {
+      id: 'e-ver-namemissing',
+      source: 'verification',
+      target: 'whatif-name-missing',
+      label: 'Name Missing!',
+      animated: true,
+      style: { stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '5 5' },
+      labelStyle: { fill: '#fca5a5', fontSize: 11, fontWeight: 600 },
+      labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+    },
+    {
+      id: 'e-namemissing-voting',
+      source: 'whatif-name-missing',
+      target: 'voting',
+      label: 'Resolved →',
+      animated: true,
+      style: { stroke: '#10b981', strokeWidth: 2, strokeDasharray: '5 5' },
+      labelStyle: { fill: '#6ee7b7', fontSize: 11, fontWeight: 600 },
+      labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+    },
+  ],
+  'whatif-lost-id': [
+    {
+      id: 'e-voting-lostid',
+      source: 'voting',
+      target: 'whatif-lost-id',
+      label: 'No ID!',
+      animated: true,
+      style: { stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '5 5' },
+      labelStyle: { fill: '#fca5a5', fontSize: 11, fontWeight: 600 },
+      labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+    },
+    {
+      id: 'e-lostid-voting',
+      source: 'whatif-lost-id',
+      target: 'voting',
+      label: 'Use Alternate ID',
+      animated: true,
+      style: { stroke: '#10b981', strokeWidth: 2, strokeDasharray: '5 5' },
+      labelStyle: { fill: '#6ee7b7', fontSize: 11, fontWeight: 600 },
+      labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+    },
+  ],
+  'whatif-moved': [
+    {
+      id: 'e-reg-moved',
+      source: 'registration',
+      target: 'whatif-moved',
+      label: 'Address Changed',
+      animated: true,
+      style: { stroke: '#ef4444', strokeWidth: 2, strokeDasharray: '5 5' },
+      labelStyle: { fill: '#fca5a5', fontSize: 11, fontWeight: 600 },
+      labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+    },
+    {
+      id: 'e-moved-ver',
+      source: 'whatif-moved',
+      target: 'verification',
+      label: 'Updated →',
+      animated: true,
+      style: { stroke: '#10b981', strokeWidth: 2, strokeDasharray: '5 5' },
+      labelStyle: { fill: '#6ee7b7', fontSize: 11, fontWeight: 600 },
+      labelBgStyle: { fill: '#0f172a', fillOpacity: 0.8 },
+    },
+  ],
+};
+
+// Scenario-highlighted edges mapping
+export const SCENARIO_EDGES = {
+  'first-time': ['e-reg-ver', 'e-ver-camp', 'e-camp-vote', 'e-vote-count', 'e-count-res'],
+  'registered': ['e-ver-camp', 'e-camp-vote', 'e-vote-count', 'e-count-res'],
+  'not-sure': ['e-reg-ver', 'e-ver-camp', 'e-camp-vote', 'e-vote-count', 'e-count-res'],
+};
