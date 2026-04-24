@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ElectionProvider } from './context/ElectionContext';
 import AppLayout from './layouts/AppLayout';
+import ScrollToTop from './components/ui/ScrollToTop';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const ExplorePage = lazy(() => import('./pages/ExplorePage'));
@@ -12,6 +13,7 @@ const HelpPage = lazy(() => import('./pages/HelpPage'));
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <ElectionProvider>
         <Suspense fallback={null}>
           <Routes>

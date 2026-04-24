@@ -122,11 +122,11 @@ export default function GuidedWalkthrough() {
             >
               <span className="text-2xl flex-shrink-0">{currentNode.icon}</span>
               <div className="flex-1 min-w-0">
-                <div className={`text-xs font-semibold ${colors.text} mb-0.5`}>
-                  Now: {currentNode.label}
+                <div className={`text-xs font-semibold ${colors.text} mb-0.5 uppercase tracking-wider`}>
+                  Guide Instruction
                 </div>
-                <p className="text-sm text-slate-300 leading-relaxed line-clamp-2">
-                  {currentNode.description}
+                <p className="text-sm text-white font-medium leading-relaxed">
+                  Click on <span className={colors.text}>"{currentNode.label}"</span> on the map to understand this step.
                 </p>
               </div>
             </motion.div>

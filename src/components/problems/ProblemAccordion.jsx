@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { CircleAlert } from 'lucide-react';
-import { commonProblems } from '../../data/electionContent';
 import { useElection } from '../../context/ElectionContext';
 
 const MotionDiv = motion.div;

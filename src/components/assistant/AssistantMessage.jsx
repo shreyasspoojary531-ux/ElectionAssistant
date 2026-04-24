@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Bot, User } from 'lucide-react';
-import { getStepById } from '../../data/electionContent';
+
 
 const MotionDiv = motion.div;
 
-export default function AssistantMessage({ message, onJumpToStep }) {
+export default function AssistantMessage({ message }) {
   if (message.type === 'user') {
     return (
       <MotionDiv
@@ -24,8 +24,6 @@ export default function AssistantMessage({ message, onJumpToStep }) {
   }
 
   if (message.type === 'assistant') {
-    const suggestedStep = message.suggestedStepId ? getStepById(message.suggestedStepId) : null;
-
     return (
       <MotionDiv
         initial={{ opacity: 0, y: 10 }}

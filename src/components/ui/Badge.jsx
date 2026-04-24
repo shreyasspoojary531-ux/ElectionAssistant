@@ -1,3 +1,6 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+
 const phaseColors = {
   before: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
   'election-day': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
@@ -21,7 +24,7 @@ const colorMap = {
   green: 'bg-green-500/20 text-green-300 border-green-500/40',
 };
 
-export default function Badge({ label, phase, color, className = '' }) {
+const Badge = React.memo(function Badge({ label, phase, color, className = '' }) {
   let cls = 'bg-slate-700/50 text-slate-300 border-slate-600/40';
   let text = label;
 
@@ -42,4 +45,13 @@ export default function Badge({ label, phase, color, className = '' }) {
       {text}
     </span>
   );
-}
+});
+
+Badge.propTypes = {
+  label: PropTypes.string,
+  phase: PropTypes.string,
+  color: PropTypes.string,
+  className: PropTypes.string,
+};
+
+export default Badge;

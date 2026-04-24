@@ -1,16 +1,58 @@
-# React + Vite
+# Deployment Guide - Election Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This guide provides instructions for deploying the Election Assistant application to Google Cloud Run.
 
-Currently, two official plugins are available:
+## Local Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## React Compiler
+2. **Run in development mode:**
+   ```bash
+   npm run dev
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. **Build for production:**
+   ```bash
+   npm run build
+   ```
 
-## Expanding the ESLint configuration
+## Docker Deployment (Google Cloud Run)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The application is containerized and ready for Google Cloud Run. It uses a multi-stage Docker build to optimize for size and security.
+
+### 1. Build and Push Image
+
+Replace `[PROJECT_ID]` with your Google Cloud Project ID.
+
+```bash
+# Build the image
+docker build -t gcr.io/[PROJECT_ID]/election-assistant .
+
+# Push the image to Google Container Registry
+docker push gcr.io/[PROJECT_ID]/election-assistant
+```
+
+### 2. Deploy to Cloud Run
+
+```bash
+gcloud run deploy election-assistant \
+  --image gcr.io/[PROJECT_ID]/election-assistant \
+  --platform managed \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --port 8080
+```
+
+## Production Considerations
+
+- **Routing:** The application uses `serve` to handle Single Page Application (SPA) routing, ensuring all routes fallback to `index.html`.
+- **Environment Variables:** All `VITE_` prefixed environment variables must be available during the **build** step. If you need dynamic runtime configuration, consider alternative approaches like a `config.json` fetched at runtime.
+- **Port:** The application listens on port `8080` by default, which is the standard for Google Cloud Run.
+
+## Security
+
+- Ensure no sensitive information is hardcoded in the codebase.
+- Use Google Cloud Secret Manager for sensitive environment variables if needed.

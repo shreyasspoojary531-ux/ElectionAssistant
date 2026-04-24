@@ -6,7 +6,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import {
@@ -234,7 +233,27 @@ export function ElectionProvider({ children }) {
     setFloatingAssistantOpen((isOpen) => !isOpen);
   }, []);
 
+  const getNodeHighlightState = useCallback((nodeId) => {
+    if (selectedStepId === nodeId) return 'active';
+    if (guideMode && guideSteps[guideIndex] === nodeId) return 'guided';
+    
+    // Check if it's a suggested step in the latest assistant message
+    const lastMessage = assistantMessages[assistantMessages.length - 1];
+    if (lastMessage?.type === 'assistant' && lastMessage.suggestedStepId === nodeId) {
+      return 'assistant';
+    }
+    
+    return null;
+  }, [selectedStepId, guideMode, guideSteps, guideIndex, assistantMessages]);
+
+  const getNodePhaseOpacity = useCallback((phase) => {
+    if (!electionDayMode) return 1;
+    if (phase === 'election-day') return 1;
+    return 0.3;
+  }, [electionDayMode]);
+
   const value = useMemo(() => ({
+    activeNode: selectedStepId,
     activeProblem,
     activeProblemId,
     activeStep,
@@ -242,6 +261,8 @@ export function ElectionProvider({ children }) {
     assistantQuickActions,
     electionDayMode,
     floatingAssistantOpen,
+    getNodeHighlightState,
+    getNodePhaseOpacity,
     guideIndex,
     guideMode,
     guideSteps,
@@ -272,6 +293,7 @@ export function ElectionProvider({ children }) {
     exitElectionDayMode,
     nextGuideStep,
     previousGuideStep,
+    selectNode: selectStep,
     selectProblem,
     selectScenario,
     selectStep,
@@ -287,6 +309,8 @@ export function ElectionProvider({ children }) {
     assistantMessages,
     electionDayMode,
     floatingAssistantOpen,
+    getNodeHighlightState,
+    getNodePhaseOpacity,
     guideIndex,
     guideMode,
     guideSteps,

@@ -20,18 +20,12 @@ function buildEmpty() {
 }
 
 function loadFromStorage() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      // Merging ensures all keys exist
-      const validated = validateStorageValue(parsed, 'object', buildEmpty());
-      return { ...buildEmpty(), ...validated };
-    }
-  } catch {
-    // ignore parse errors
-  }
-  return buildEmpty();
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return buildEmpty();
+  
+  // `validateStorageValue` now handles the parsing safely
+  const validated = validateStorageValue(raw, 'object', buildEmpty());
+  return { ...buildEmpty(), ...validated };
 }
 
 function persist(data) {

@@ -1,6 +1,8 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, MessageSquareText, Send } from 'lucide-react';
+import PropTypes from 'prop-types';
+import debounce from 'lodash.debounce';
 import {
   findStepAssistantResponse,
   getStepAssistantSuggestions,
@@ -18,22 +20,46 @@ export default function StepAssistantBox({ stepId }) {
     [stepId]
   );
 
-  const handleAsk = useCallback((query) => {
+  const processQuery = useCallback((query) => {
     const trimmedQuery = query.trim();
     if (!trimmedQuery) {
       return;
     }
 
-    // SECURITY: Sanitize user input
-    const sanitizedQuery = sanitizeInput(trimmedQuery);
-    setResponse(findStepAssistantResponse(stepId, sanitizedQuery));
+    try {
+      // SECURITY: Sanitize user input before processing
+      const sanitizedQuery = sanitizeInput(trimmedQuery);
+      const result = findStepAssistantResponse(stepId, sanitizedQuery);
+      setResponse(result);
+    } catch {
+      // Safe error handling, prevent stack traces
+      setResponse({
+        id: 'error',
+        title: 'Error processing request',
+        steps: ['An unexpected error occurred while processing your request. Please try again.'],
+      });
+    }
     setInput('');
   }, [stepId]);
+
+  // Debounce the actual query processing to prevent rapid firing
+  const debouncedProcessQuery = useMemo(() => debounce(processQuery, 300), [processQuery]);
+
+  const handleAsk = useCallback((query) => {
+    debouncedProcessQuery(query);
+  }, [debouncedProcessQuery]);
 
   const handleSubmit = useCallback((event) => {
     event.preventDefault();
     handleAsk(input);
   }, [handleAsk, input]);
+
+  // Cleanup debounce on unmount
+  useEffect(() => {
+    return () => {
+      debouncedProcessQuery.cancel();
+    };
+  }, [debouncedProcessQuery]);
 
   return (
     <div className="surface-soft rounded-[24px] p-4">
@@ -114,3 +140,7 @@ export default function StepAssistantBox({ stepId }) {
     </div>
   );
 }
+
+StepAssistantBox.propTypes = {
+  stepId: PropTypes.string.isRequired,
+};

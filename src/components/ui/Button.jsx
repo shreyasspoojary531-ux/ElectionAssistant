@@ -1,4 +1,4 @@
-import { clsx } from 'clsx';
+
 
 const variants = {
   primary: 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 border border-indigo-500/50',
@@ -15,6 +15,8 @@ const sizes = {
   lg: 'px-6 py-3 text-base rounded-xl',
   xl: 'px-8 py-4 text-lg rounded-2xl',
 };
+
+import PropTypes from 'prop-types';
 
 export default function Button({
   children,
@@ -48,3 +50,14 @@ export default function Button({
     </button>
   );
 }
+
+Button.propTypes = {
+  children: PropTypes.node.isRequired,
+  variant: PropTypes.oneOf(['primary', 'secondary', 'ghost', 'danger', 'success', 'gradient']),
+  size: PropTypes.oneOf(['sm', 'md', 'lg', 'xl']),
+  className: PropTypes.string,
+  icon: PropTypes.node,
+  iconRight: PropTypes.node,
+  disabled: PropTypes.bool,
+  onClick: PropTypes.func,
+};

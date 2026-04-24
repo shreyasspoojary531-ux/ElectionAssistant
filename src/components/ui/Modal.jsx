@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
+import PropTypes from 'prop-types';
+
 export default function Modal({ isOpen, onClose, title, children, width = 'max-w-2xl' }) {
   const overlayRef = useRef(null);
 
@@ -54,3 +56,11 @@ export default function Modal({ isOpen, onClose, title, children, width = 'max-w
     </AnimatePresence>
   );
 }
+
+Modal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+  title: PropTypes.string,
+  children: PropTypes.node.isRequired,
+  width: PropTypes.string,
+};

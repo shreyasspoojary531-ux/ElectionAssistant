@@ -19,7 +19,6 @@ const CustomNode = memo(function CustomNode({ data, id }) {
   const isActive = highlightState === 'active';
   const isGuided = highlightState === 'guided';
   const isAssistant = highlightState === 'assistant';
-  const isScenario = highlightState === 'scenario';
 
   let borderClass = colors.border;
   let glowClass = colors.glow;
@@ -100,7 +99,19 @@ const CustomNode = memo(function CustomNode({ data, id }) {
 
         {/* Active indicator pulse */}
         {(isActive || isGuided) && (
-          <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-white/90 shadow-lg" />
+          <div className={`absolute -top-1 -right-1 w-3 h-3 rounded-full shadow-lg ${isGuided ? 'bg-yellow-400 animate-pulse' : 'bg-white/90'}`} />
+        )}
+
+        {/* Guided Mode "Click Me" Hint */}
+        {isGuided && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="absolute -top-12 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-yellow-400 text-black text-[10px] font-bold rounded-lg shadow-xl whitespace-nowrap"
+          >
+            CLICK TO EXPLORE
+            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-yellow-400 rotate-45" />
+          </motion.div>
         )}
       </motion.div>
 

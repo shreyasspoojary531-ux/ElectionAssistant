@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useEffect } from 'react';
 import {
   ReactFlow,
   Background,
@@ -18,7 +18,7 @@ import NodeCard from './NodeCard';
 
 const nodeTypes = { electionNode: CustomNode };
 
-function buildFlowNodes(allNodes, activeWhatIf, timelinePhase, getNodePhaseOpacity) {
+function buildFlowNodes(allNodes) {
   return allNodes.map((n) => ({
     id: n.id,
     type: 'electionNode',
@@ -57,9 +57,7 @@ export default function ElectionFlowMap() {
   const {
     activeNode,
     activeWhatIf,
-    timelinePhase,
     selectNode,
-    getNodePhaseOpacity,
   } = useElection();
 
   // Compose visible nodes
@@ -73,8 +71,8 @@ export default function ElectionFlowMap() {
   }, [activeWhatIf]);
 
   const flowNodes = useMemo(
-    () => buildFlowNodes(allNodes, activeWhatIf, timelinePhase, getNodePhaseOpacity),
-    [allNodes, activeWhatIf, timelinePhase, getNodePhaseOpacity]
+    () => buildFlowNodes(allNodes),
+    [allNodes]
   );
 
   const flowEdges = useMemo(
@@ -86,8 +84,13 @@ export default function ElectionFlowMap() {
   const [edges, setEdges, onEdgesChange] = useEdgesState(flowEdges);
 
   // Sync nodes/edges when dependencies change
-  useMemo(() => setNodes(flowNodes), [flowNodes]);
-  useMemo(() => setEdges(flowEdges), [flowEdges]);
+  useEffect(() => {
+    setNodes(flowNodes);
+  }, [flowNodes, setNodes]);
+  
+  useEffect(() => {
+    setEdges(flowEdges);
+  }, [flowEdges, setEdges]);
 
   const onNodeClick = useCallback((_, node) => {
     selectNode(node.id);
@@ -98,9 +101,17 @@ export default function ElectionFlowMap() {
   }, [selectNode]);
 
   // Find active node data for NodeCard
-  const activeNodeData = activeNode
-    ? [...ELECTION_NODES, ...WHATIF_NODES].find(n => n.id === activeNode)
-    : null;
+  const activeNodeData = useMemo(() => 
+    activeNode
+      ? [...ELECTION_NODES, ...WHATIF_NODES].find(n => n.id === activeNode)
+      : null,
+    [activeNode]
+  );
+
+  const getMiniMapNodeColor = useCallback((node) => {
+    const n = [...ELECTION_NODES, ...WHATIF_NODES].find(en => en.id === node.id);
+    return n ? NODE_COLORS[n.color]?.hex || '#6366f1' : '#6366f1';
+  }, []);
 
   return (
     <div className="w-full h-full relative">
@@ -131,10 +142,7 @@ export default function ElectionFlowMap() {
         />
         <MiniMap
           className="!bottom-6 !right-6"
-          nodeColor={(node) => {
-            const n = [...ELECTION_NODES, ...WHATIF_NODES].find(en => en.id === node.id);
-            return n ? NODE_COLORS[n.color]?.hex || '#6366f1' : '#6366f1';
-          }}
+          nodeColor={getMiniMapNodeColor}
           maskColor="rgba(2, 6, 23, 0.85)"
           style={{ width: 160, height: 100 }}
         />

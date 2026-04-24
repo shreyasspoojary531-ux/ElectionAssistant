@@ -9,7 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { BookOpen, LayoutGrid } from 'lucide-react';
 
 export default function FlowMapPage() {
-  const { selectedScenario, guidedMode, startGuidedMode } = useElection();
+  const { guidedMode, startGuidedMode } = useElection();
   const navigate = useNavigate();
 
   return (

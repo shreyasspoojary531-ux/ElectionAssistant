@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, ArrowLeft, Play } from 'lucide-react';
 import { useElection } from '../context/ElectionContext';
@@ -10,7 +8,6 @@ import ScenarioPicker from '../components/decision/ScenarioPicker';
 import { VOTER_SCENARIOS } from '../data/scenarios';
 
 export default function GuidedModePage() {
-  const navigate = useNavigate();
   const {
     guidedMode,
     selectedScenario,
